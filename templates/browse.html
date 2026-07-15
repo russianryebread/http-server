@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index of {{.Path}}</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 900px; margin: 40px auto; padding: 0 20px;
+    color: #1a1a1a; background: #fafafa;
+  }
+  h1 {
+    font-size: 1.2rem; font-weight: 600;
+    border-bottom: 1px solid #ddd; padding-bottom: 12px;
+    word-break: break-all;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th {
+    text-align: left; font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.05em; color: #888; padding: 8px 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+  tr:hover td { background: #f0f0f0; }
+  a { color: #0645ad; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .dir::before { content: "\1F4C1  "; }
+  .file::before { content: "\1F4C4  "; }
+  .size, .mtime { color: #666; font-size: 0.85rem; white-space: nowrap; }
+  .empty { color: #888; padding: 20px 10px; font-style: italic; }
+  footer { margin-top: 20px; font-size: 0.8rem; color: #999; text-align: center; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a1a1a; color: #e0e0e0; }
+    h1 { border-color: #333; }
+    th { color: #999; border-color: #333; }
+    td { border-color: #2a2a2a; }
+    tr:hover td { background: #252525; }
+    a { color: #6ab0f3; }
+  }
+</style>
+</head>
+<body>
+<h1>Index of {{.Path}}</h1>
+<table>
+<thead>
+  <tr><th>Name</th><th class="size">Size</th><th class="mtime">Modified</th></tr>
+</thead>
+<tbody>
+{{if .Parent}}
+  <tr><td><a href="{{.Parent}}">.. (parent directory)</a></td><td class="size"></td><td class="mtime"></td></tr>
+{{end}}
+{{range .Entries}}
+  <tr>
+    <td><a class="{{if .IsDir}}dir{{else}}file{{end}}" href="{{.Name}}{{if .IsDir}}/{{end}}">{{.Name}}</a></td>
+    <td class="size">{{.Size}}</td>
+    <td class="mtime">{{.ModTime}}</td>
+  </tr>
+{{end}}
+{{if not .Entries}}
+  <tr><td class="empty" colspan="3">This directory is empty.</td></tr>
+{{end}}
+</tbody>
+</table>
+<footer>Made in Colorado 🏔️ by <a href="https://github.com/russianryebread" target="_blank">russianryebread</a></footer>
+</body>
+</html>
