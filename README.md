@@ -1,11 +1,11 @@
-# localserver
+# http-server
 
 A tiny, dependency-free HTTP server for browsing local project folders.
 
 ## Build
 
 ```
-go build -o localserver .
+go build -o http-server .
 ```
 
 This produces a single static-ish binary (templates are embedded via `go:embed`,
@@ -14,10 +14,10 @@ so there's nothing else to ship alongside it).
 ## Usage
 
 ```
-./localserver              # serves ./ on port 8080
-./localserver -p 3000      # custom port
-./localserver -d ~/proj    # custom directory
-./localserver -p 3000 -d ~/proj
+./http-server              # serves ./ on port 8080
+./http-server -p 3000      # custom port
+./http-server -d ~/proj    # custom directory
+./http-server -p 3000 -d ~/proj
 ```
 
 ## Behavior
